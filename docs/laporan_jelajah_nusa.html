@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Proyek — Jelajah Nusa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #006B5F;
+      --primary-dark: #004D44;
+      --primary-light: #E6F4F1;
+      --accent: #0EA5E9;
+      --text-dark: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+      --border: #CBD5E1;
+      --bg-soft: #F8FAFC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-dark);
+      background: #E2E8F0;
+      line-height: 1.65;
+      font-size: 11pt;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      background: #FFFFFF;
+      padding: 20mm 18mm;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      position: relative;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .feature-card {
+        break-inside: avoid;
+      }
+    }
+
+    /* Toolbar cetak */
+    .print-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+      display: flex;
+      gap: 8px;
+    }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 107, 95, 0.3);
+    }
+    .print-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Cover */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 255mm;
+      text-align: center;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 10pt;
+      padding: 6px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .cover-title {
+      font-size: 32pt;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+    }
+    .cover-tagline {
+      font-size: 12pt;
+      color: var(--text-body);
+      max-width: 155mm;
+      margin: 10px auto 0;
+      font-weight: 500;
+    }
+
+    .hero-frame {
+      margin: 22px auto;
+      width: 68mm;
+      height: 122mm;
+      border: 2.5px dashed var(--primary);
+      border-radius: 22px;
+      background: var(--bg-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      color: var(--text-muted);
+      overflow: hidden;
+    }
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+    .hero-frame .placeholder-label {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 10pt;
+      margin-bottom: 6px;
+    }
+    .hero-frame .placeholder-hint {
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+
+    .group-box {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: left;
+      margin-top: 10px;
+    }
+    .group-box-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 10pt;
+      letter-spacing: 0.4px;
+    }
+    .group-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+    }
+    .group-table th,
+    .group-table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .group-table th {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-align: left;
+    }
+    .group-table tr:last-child td {
+      border-bottom: none;
+    }
+    .cover-footer {
+      margin-top: 16px;
+      font-size: 10pt;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Headings & Typography */
+    .chapter-label {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    h1.chapter-title {
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin: 4px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2.5px solid var(--primary);
+    }
+    h2 {
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 18px 0 8px;
+    }
+    h3 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 12px 0 6px;
+    }
+    p {
+      margin-bottom: 10px;
+      color: var(--text-body);
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 6px 0 12px 20px;
+      color: var(--text-body);
+    }
+    li {
+      margin-bottom: 5px;
+    }
+
+    .callout {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 10.5pt;
+      color: var(--text-dark);
+    }
+
+    /* Bab 2 Feature Cards */
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+      background: #FFFFFF;
+    }
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .feature-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 10pt;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .feature-name {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .feature-body {
+      display: grid;
+      grid-template-columns: 54mm 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .screenshot-slot {
+      width: 54mm;
+      height: 102mm;
+      border: 1.8px dashed #94A3B8;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      color: var(--text-muted);
+      font-size: 8.5pt;
+      overflow: hidden;
+    }
+    .screenshot-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .screenshot-caption {
+      font-size: 8.5pt;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .feature-desc p {
+      font-size: 10.3pt;
+      margin-bottom: 8px;
+    }
+    .feature-desc ul {
+      font-size: 10pt;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar no-print">
+    <button class="print-btn" onclick="window.print()">Cetak / Simpan PDF</button>
+  </div>
+
+  <!-- ==================== COVER / HALAMAN DEPAN ==================== -->
+  <section class="page cover">
+    <div>
+      <div class="cover-badge">Laporan Akhir Proyek Aplikasi Mobile</div>
+      <h1 class="cover-title">JELAJAH NUSA</h1>
+      <p class="cover-tagline">
+        Platform eksplorasi wisata alam Nusantara yang mengintegrasikan tiket masuk resmi,
+        pemandu lokal terverifikasi, panduan titik kumpul interaktif, dan proteksi perjalanan dalam satu aplikasi.
+      </p>
+
+      <!-- Hero Screenshot -->
+      <div class="hero-frame">
+        <!-- Ganti komentar di bawah dengan <img src="screenshots/hero_home.png" alt="Tampilan Utama Jelajah Nusa" /> -->
+        <div class="placeholder-label">Tangkapan Layar Utama<br>(Hero Screenshot)</div>
+        <div class="placeholder-hint">
+          Tempelkan 1 screenshot nyata halaman Beranda (<code>HomeScreen</code>) aplikasi Jelajah Nusa yang sedang berjalan.
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="group-box">
+        <div class="group-box-header">IDENTITAS KELOMPOK</div>
+        <table class="group-table">
+          <thead>
+            <tr>
+              <th style="width: 10%;">No</th>
+              <th style="width: 55%;">Nama Lengkap</th>
+              <th style="width: 35%;">NIM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>[Isi Nama Lengkap Anggota 1]</td>
+              <td>[Isi NIM Anggota 1]</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>[Isi Nama Lengkap Anggota 2]</td>
+              <td>[Isi NIM Anggota 2]</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>[Isi Nama Lengkap Anggota 3]</td>
+              <td>[Isi NIM Anggota 3]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cover-footer">
+        [Nama Mata Kuliah] • Dosen Pengampu: [Nama Dosen]<br>
+        [Program Studi / Fakultas / Universitas] • 2026
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BAB 1 ==================== -->
+  <section class="page">
+    <div class="chapter-label">Bab 1</div >
+    <h1 class="chapter-title">Ide, Masalah &amp; Solusi Aplikasi</h1>
+
+    <h2>1.1 Latar Belakang &amp; Masalah</h2>
+    <p>
+      Indonesia memiliki kekayaan wisata alam yang sangat beragam, mulai dari kawasan pegunungan vulkanik seperti
+      Taman Nasional Bromo Tengger Semeru (TNBTS), Gunung Rinjani, dan Kawah Ijen, hingga destinasi bahari unggulan
+      seperti Labuan Bajo dan Pantai Kelingking di Nusa Penida. Namun, di balik tingginya minat wisatawan domestik
+      maupun mancanegara, pengalaman merencanakan dan menjalani perjalanan wisata alam di lapangan masih menghadapi
+      sejumlah hambatan nyata yang saling berkaitan.
+    </p>
+    <p>
+      Pertama, <strong>fragmentasi informasi dan proses pemesanan</strong>. Wisatawan sering kali harus mengakses
+      banyak platform berbeda secara terpisah: satu situs untuk memesan tiket masuk resmi kawasan konservasi (Simaksi/retribusi),
+      media sosial atau kontak pribadi untuk mencari pengemudi jeep atau pemandu gunung, serta aplikasi peta umum untuk
+      mencari titik pertemuan. Kondisi ini memakan waktu, membingungkan bagi wisatawan pemula, dan rawan kesalahan jadwal.
+    </p>
+    <p>
+      Kedua, <strong>risiko keamanan dan legalitas pemandu lokal</strong>. Di banyak destinasi populer, wisatawan kerap
+      kesulitan membedakan pemandu atau operator jeep yang benar-benar berlisensi resmi (seperti anggota Himpunan Pramuwisata
+      Indonesia/HPI atau Asosiasi Pemandu Gunung Indonesia/APGI) dengan perantara tidak resmi (calo). Selain berpotensi
+      merugikan secara biaya, ketiadaan verifikasi mitra juga berdampak pada standar keselamatan di medan ekstrem.
+    </p>
+    <p>
+      Ketiga, <strong>kendala koordinasi lapangan dan keselamatan perjalanan</strong>. Aktivitas seperti pendakian atau
+      <em>sunrise tour</em> di Bromo umumnya dimulai pada dini hari (sekitar pukul 02.30 WIB) dalam kondisi gelap, berkabut,
+      dan bersuhu dingin. Wisatawan sering kebingungan menentukan lokasi pos kumpul yang tepat, tidak memiliki kanal
+      komunikasi cepat yang terikat langsung dengan tiket perjalanan mereka, serta belum terbiasa menyertakan proteksi
+      asuransi keselamatan wisata alam.
+    </p>
+
+    <h2>1.2 Solusi Aplikasi</h2>
+    <p>
+      Untuk menjawab permasalahan tersebut, dikembangkan aplikasi mobile <strong>Jelajah Nusa</strong> berbasis
+      <em>Flutter</em> dengan pendekatan antarmuka yang bersih, terarah, dan berfokus pada keamanan serta kelegalan
+      perjalanan wisata alam Nusantara. Aplikasi ini menyatukan seluruh tahapan perjalanan wisata ke dalam satu ekosistem
+      terpadu:
+    </p>
+    <ul>
+      <li>
+        <strong>Personalisasi Perjalanan &amp; Pengaturan Keamanan Sejak Awal:</strong> Melalui alur <em>onboarding</em>
+        tiga langkah, pengguna dapat memilih destinasi minat (seperti Malang &amp; Bromo, Labuan Bajo, D.I. Yogyakarta,
+        Lombok &amp; Rinjani), memilih preferensi aktivitas, menentukan peran akun (<em>Wisatawan</em> atau <em>Guide/Partner</em>),
+        serta mengaktifkan perlindungan GPS dan peringatan cuaca ekstrem.
+      </li>
+      <li>
+        <strong>Katalog Destinasi &amp; Pemandu Terverifikasi:</strong> Halaman beranda menampilkan destinasi unggulan
+        lengkap dengan indikator tingkat kesulitan/cuaca, estimasi tarif resmi, serta daftar pemandu lokal yang memiliki
+        lencana verifikasi resmi (<em>HPI Terverifikasi</em>, <em>APGI Certified</em>, dan <em>Mitra Resmi Balai Besar TNBTS</em>).
+      </li>
+      <li>
+        <strong>Pemesanan Tiket &amp; Pembayaran Terpadu (2 Tahap):</strong> Pengguna dapat meninjau fasilitas resmi paket,
+        mengisi data peserta (Nama, WhatsApp, NIK), memilih tanggal keberangkatan, menambahkan proteksi asuransi
+        <strong>JelajahSafe</strong>, lalu menyelesaikan pembayaran (mendukung QRIS, Virtual Account, dan E-Wallet)
+        dengan pengatur waktu transaksi secara langsung.
+      </li>
+      <li>
+        <strong>E-Tiket Aktif, QR Pass &amp; Ekspor PDF Resmi:</strong> Tiket yang telah dibayar tersimpan di menu
+        <em>Tiket Saya</em> dengan kode QR validasi layar penuh untuk petugas gerbang serta fitur unduh/bagikan
+        <strong>E-Tiket PDF Resmi</strong> berbarcode Code-128.
+      </li>
+      <li>
+        <strong>Koordinasi Lapangan &amp; Pusat Pesan Real-Time:</strong> Tersedia halaman <em>Pusat Pesan</em>
+        (terbagi menjadi tab <em>Guide &amp; Porter</em>, <em>Grup Open Trip</em>, dan <em>Bantuan CS &amp; Ranger</em>)
+        serta ruang <em>Chat dengan Guide Lokal</em> untuk komunikasi persiapan keberangkatan, dan
+        <em>Panduan Titik Kumpul</em> berbasis peta interaktif OpenStreetMap guna memandu wisatawan menuju pos
+        retribusi secara akurat.
+      </li>
+      <li>
+        <strong>Manajemen Profil, Mode Mitra &amp; Peringatan Dini (EWS):</strong> Melalui halaman <em>Profil</em>,
+        pengguna dapat mengelola identitas akun, beralih ke <em>Mode Guide/Mitra</em> (berbasis sertifikasi HPI/APGI),
+        menukarkan <em>NusaPoints</em>, serta mengatur sistem peringatan dini cuaca/keamanan (<em>Early Warning System</em>).
+      </li>
+    </ul>
+
+    <div class="callout">
+      <strong>Penyesuaian dari Rancangan Saat UTS:</strong> Dibandingkan rancangan prototipe awal pada UTS yang masih
+      berfokus pada tampilan statis dan alur eksplorasi dasar, versi implementasi akhir telah disempurnakan dengan:
+      (1) restrukturisasi kode berbasis <em>feature-first</em> (<code>auth</code>, <code>home</code>, <code>booking</code>,
+      <code>guide</code>, <code>safety</code>); (2) integrasi peta OpenStreetMap nyata menggunakan pustaka
+      <code>flutter_map</code> dan <code>latlong2</code> pada halaman Titik Kumpul; (3) pembuatan dokumen E-Tiket PDF
+      otomatis dengan barcode Code-128 menggunakan pustaka <code>pdf</code> dan <code>printing</code>; serta
+      (4) penyimpanan status <em>onboarding</em> dan sesi login secara lokal melalui <code>SharedPreferences</code>.
+    </div>
+
+    <h2>1.3 Target Pengguna</h2>
+    <p>Aplikasi <strong>Jelajah Nusa</strong> dirancang untuk melayani tiga kelompok pengguna utama:</p>
+    <ol>
+      <li>
+        <strong>Wisatawan Domestik &amp; Petualang Alam (Usia 18–45 tahun):</strong> Pelancong individu, mahasiswa,
+        komunitas pendaki, maupun keluarga yang ingin menjelajahi destinasi alam Indonesia dengan kepastian tiket resmi,
+        transparansi harga, dan jaminan pemandu berlisensi.
+      </li>
+      <li>
+        <strong>Pemandu Wisata Lokal &amp; Operator Trip Berlisensi (Guide/Partner):</strong> Pemandu wisata bersertifikat
+        (HPI/APGI), penyedia layanan Jeep wisata (misalnya di kawasan Bromo), serta penyelenggara <em>open trip</em> lokal
+        yang membutuhkan kanal terpercaya untuk terhubung langsung dengan wisatawan.
+      </li>
+      <li>
+        <strong>Pengelola Kawasan &amp; Petugas Pos Retribusi:</strong> Pihak pengelola destinasi wisata alam yang
+        memerlukan sistem validasi tiket masuk elektronik (QR Pass &amp; E-Tiket PDF) agar proses pemeriksaan di gerbang
+        berjalan lebih cepat dan tertib.
+      </li>
+    </ol>
+  </section>
+
+  <!-- ==================== BAB 2 ==================== -->
+  <section class="page">
+    <div class="chapter-label">Bab 2</div>
+    <h1 class="chapter-title">Implementasi Fitur Aplikasi</h1>
+    <p>
+      Berikut adalah daftar fitur utama yang telah diimplementasikan dan berjalan pada aplikasi
+      <strong>Jelajah Nusa</strong>, disertai tangkapan layar antarmuka dan penjelasan alur penggunaannya.
+    </p>
+
+    <!-- Fitur 1 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 1</span>
+        <span class="feature-name">Splash Screen &amp; Onboarding Preferensi Wisata</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/01_onboarding_pref.png" alt="Onboarding Preferensi" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Onboarding Preferensi<br>(<code>OnboardingPreferenceScreen</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.1 Tampilan pemilihan destinasi dan preferensi wisata.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Memperkenalkan identitas aplikasi saat pertama kali dibuka sekaligus memetakan minat destinasi dan gaya berwisata pengguna melalui indikator progres 3 tahap.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Aplikasi menampilkan <em>SplashScreen</em> dan memeriksa status <em>onboarding</em> dari <code>SharedPreferences</code>.</li>
+            <li>Pada tahap 1/3 (<code>OnboardingPreferenceScreen</code>), pengguna dapat mencari atau memilih kartu destinasi favorit (<em>Malang &amp; Bromo</em>, <em>Labuan Bajo</em>, <em>D.I. Yogyakarta</em>, <em>Lombok &amp; Rinjani</em>).</li>
+            <li>Pengguna memilih tag preferensi aktivitas (<em>Mendaki Gunung</em>, <em>Wisata Pantai</em>, <em>Sewa Guide Lokal</em>, <em>Paket Bundling</em>, <em>Open Trip</em>) lalu menekan tombol lanjut.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Membantu sistem menyajikan rekomendasi destinasi dan layanan yang relevan sejak awal penggunaan aplikasi.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitur 2 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 2</span>
+        <span class="feature-name">Pemilihan Peran Akun &amp; Pengaturan Keamanan Jelajah</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/02_onboarding_role.png" alt="Onboarding Role" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Pemilihan Peran<br>(<code>OnboardingRoleScreen</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.2 Tampilan pemilihan peran dan sakelar keamanan.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Menentukan peran pengguna di dalam ekosistem Jelajah Nusa serta mengaktifkan fitur keselamatan berbasis lokasi dan cuaca pada tahap 2/3.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pengguna memilih kartu peran antara <strong>Wisatawan</strong> atau <strong>Guide / Partner</strong>.</li>
+            <li>Pengguna mengatur sakelar izin keamanan: <em>Pelacakan GPS Titik Kumpul</em> dan <em>Peringatan Cuaca Ekstrem</em>.</li>
+            <li>Setelah selesai, status <em>onboarding</em> disimpan secara lokal agar tidak berulang saat aplikasi dibuka kembali, lalu pengguna diarahkan ke halaman pendaftaran atau masuk.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Menyesuaikan pengalaman aplikasi sesuai kebutuhan pengguna sekaligus menanamkan standar keselamatan wisata alam sejak awal.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitur 3 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 3</span>
+        <span class="feature-name">Autentikasi Akun (Masuk, Daftar &amp; Mode Tamu)</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/03_login.png" alt="Halaman Login" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Masuk / Daftar<br>(<code>LoginScreen</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.3 Antarmuka autentikasi akun Jelajah Nusa.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Mengelola akses pengguna ke dalam aplikasi melalui formulir masuk, pendaftaran akun baru (tahap 3/3), opsi login sosial (Google/Apple), serta akses cepat sebagai tamu.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pada <code>LoginScreen</code>, pengguna memasukkan email dan kata sandi (dilengkapi tombol lihat/sembunyikan sandi) dan menyetujui syarat ketentuan, atau memilih <em>Jelajahi Sebagai Tamu</em>.</li>
+            <li>Pengguna baru dapat beralih ke <code>RegisterScreen</code> untuk mengisi Nama Lengkap, Email, Nomor WhatsApp, dan Kata Sandi.</li>
+            <li>Status login disimpan menggunakan <code>AppPreferences.setLoggedIn(true)</code> sebelum masuk ke Beranda.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Memberikan keamanan identitas pemesan tiket sekaligus fleksibilitas bagi calon pengguna yang ingin melihat-lihat destinasi terlebih dahulu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BAB 2 (LANJUTAN) ==================== -->
+  <section class="page">
+    <!-- Fitur 4 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 4</span>
+        <span class="feature-name">Beranda Eksplorasi Destinasi &amp; Pemandu Terverifikasi</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/04_home.png" alt="Beranda Jelajah Nusa" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Beranda<br>(<code>HomeScreen</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.4 Tampilan Beranda dengan filter wilayah, kategori, dan daftar pemandu.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Menjadi pusat navigasi utama aplikasi untuk mencari destinasi wisata alam, memfilter kategori perjalanan, dan memilih pemandu lokal terverifikasi.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pengguna dapat memilih wilayah wisata pada <em>dropdown</em> header (misal <em>Malang &amp; Bromo</em>, <em>Labuan Bajo</em>, <em>Lombok &amp; Rinjani</em>) dan mengetik kata kunci di kolom pencarian.</li>
+            <li>Pengguna menyaring tampilan berdasarkan chip kategori: <em>Semua</em>, <em>Gunung</em>, <em>Pantai</em>, <em>Tour Guide</em>, <em>Paket Bundling</em>, atau <em>Open Trip</em>.</li>
+            <li>Pengguna menelusuri kartu destinasi (<em>Gunung Rinjani</em>, <em>Pantai Kelingking</em>, <em>Kawah Ijen</em>), paket unggulan (<em>Bromo Sunrise + Guide Jeep + TNBTS</em>), serta kartu pemandu lokal (<em>Cak Subur Bromo</em>, <em>Rinjani Guide Team</em>).</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Memudahkan wisatawan menemukan destinasi sekaligus memastikan ketersediaan pemandu resmi berlisensi dalam satu layar.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitur 5 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 5</span>
+        <span class="feature-name">Detail Paket Wisata &amp; Fasilitas Resmi</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/05_tour_detail.png" alt="Detail Paket Wisata" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Detail Paket<br>(<code>TourDescriptionPage</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.5 Halaman rincian paket wisata dan tombol simpan/pesan.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Menyajikan informasi lengkap mengenai paket wisata yang dipilih sebelum pengguna melakukan pemesanan.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pengguna mengetuk kartu paket unggulan dari Beranda untuk membuka <code>TourDescriptionPage</code>.</li>
+            <li>Layar menampilkan foto lokasi dengan lencana <em>Mitra Resmi Balai Besar TNBTS • Pemandu Berlisensi</em>, tombol <em>bookmark</em> untuk menyimpan paket, rincian fasilitas (Simaksi TNBTS, Jeep Hardtop 4x4 PP, pemandu resmi, rute kunjungan), serta harga per orang.</li>
+            <li>Pengguna menekan tombol <strong>Pesan Sekarang</strong> untuk masuk ke formulir pemesanan.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Memberikan transparansi fasilitas dan kejelasan biaya sehingga wisatawan terhindar dari biaya tersembunyi.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitur 6 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 6</span>
+        <span class="feature-name">Pemesanan Tiket &amp; Proteksi JelajahSafe</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/06_booking.png" alt="Pemesanan Tiket" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Pemesanan<br>(<code>BookingPage</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.6 Formulir pemesanan tiket tahap 1/2 dengan opsi JelajahSafe.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Mengumpulkan data identitas peserta, jadwal kunjungan, jumlah peserta, serta opsi asuransi perjalanan (Tahap 1/2).</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pengguna mengisi atau memverifikasi data pemesan (Nama Lengkap, Nomor WhatsApp, dan NIK untuk keperluan registrasi Simaksi/TNBTS).</li>
+            <li>Pengguna memilih tanggal keberangkatan dari daftar tanggal tersedia dan mengatur jumlah peserta.</li>
+            <li>Pengguna dapat mengaktifkan tambahan proteksi <strong>JelajahSafe</strong> (Rp 15.000/orang), melihat ringkasan subtotal otomatis, lalu menekan tombol lanjut ke pembayaran.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Memastikan data peserta valid sesuai syarat masuk kawasan konservasi dan memberikan perlindungan asuransi selama berwisata.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BAB 2 (LANJUTAN 2) ==================== -->
+  <section class="page">
+    <!-- Fitur 7 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 7</span>
+        <span class="feature-name">Pembayaran Terintegrasi &amp; Konfirmasi Berhasil</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/07_payment.png" alt="Halaman Pembayaran" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Pembayaran<br>(<code>PaymentPage</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.7 Halaman pembayaran tahap 2/2 lengkap dengan timer transaksi.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Memproses ringkasan tagihan akhir dan pemilihan metode pembayaran digital (Tahap 2/2).</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Layar menampilkan penghitung waktu mundur batas pembayaran (15 menit) secara <em>real-time</em>.</li>
+            <li>Pengguna memilih metode pembayaran yang diinginkan (misalnya <em>QRIS Semua Bank &amp; E-Wallet</em>) dan memeriksa rincian biaya (total paket, JelajahSafe, biaya admin TNBTS, serta potongan voucher).</li>
+            <li>Setelah menekan tombol bayar, pengguna diarahkan ke <code>PaymentSuccessPage</code> sebagai bukti transaksi berhasil.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Menyediakan alur transaksi yang transparan, terstruktur, dan praktis bagi wisatawan.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitur 8 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 8</span>
+        <span class="feature-name">Tiket Saya &amp; Validasi QR Pass</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/08_my_tickets.png" alt="Tiket Saya" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Tiket Saya<br>(<code>MyTicketsScreen</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.8 Daftar tiket aktif dan dialog QR Pass untuk validasi gerbang.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Mengelola seluruh tiket perjalanan pengguna dalam tiga tab status (<em>Tiket Aktif</em>, <em>Riwayat Selesai</em>, <em>Dibatalkan</em>) beserta kode QR validasi masuk.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pengguna membuka tab <strong>Tiket</strong> dari bilah navigasi bawah (<code>JelajahNavigation</code>).</li>
+            <li>Pada daftar <em>Tiket Aktif</em>, pengguna dapat melihat kode booking (contoh: <code>JN-BRM-9921-OK</code>), detail lokasi, tanggal, dan pintasan menuju <em>E-Tiket PDF</em>, <em>Titik Kumpul</em>, atau <em>Chat Guide</em>.</li>
+            <li>Pengguna dapat mengetuk tombol QR untuk memunculkan dialog <em>QR Pass</em> layar penuh berstatus <em>TIKET AKTIF &amp; VALID</em>.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Mempermudah proses pemeriksaan tiket oleh petugas di pos gerbang dan menyimpan seluruh riwayat perjalanan dengan rapi.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitur 9 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 9</span>
+        <span class="feature-name">Cetak &amp; Bagikan E-Tiket Resmi PDF</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/09_tiket_pdf.png" alt="E-Tiket PDF" /> -->
+            <strong>[Screenshot]</strong><br>Halaman E-Tiket PDF<br>(<code>TiketScreen</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.9 Pratinjau E-Tiket resmi dengan barcode Code-128.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Menghasilkan dokumen E-Tiket resmi berformat PDF ukuran A5 lengkap dengan barcode Code-128 dan stempel verifikasi elektronik TNBTS.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pengguna membuka <code>TiketScreen</code> dari kartu tiket aktif atau setelah pembayaran selesai.</li>
+            <li>Pengguna meninjau detail pemesan, destinasi, titik kumpul, tanggal kunjungan, dan jumlah peserta.</li>
+            <li>Pengguna dapat menekan tombol <strong>Unduh / Cetak PDF</strong> (menggunakan pustaka <code>pdf</code> dan <code>printing</code>) atau <strong>Bagikan</strong> detail tiket ke rekan perjalanan.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Memberikan cadangan tiket luring (<em>offline</em>) yang sangat berguna ketika berada di area gunung dengan sinyal internet terbatas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BAB 2 (LANJUTAN 3) ==================== -->
+  <section class="page">
+    <!-- Fitur 10 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 10</span>
+        <span class="feature-name">Pusat Pesan (Messages Hub) &amp; Bantuan Ranger</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/10_messages.png" alt="Pusat Pesan" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Pusat Pesan<br>(<code>MessagesScreen</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.10 Daftar percakapan terfilter antara guide, grup open trip, dan ranger.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Mengumpulkan seluruh kanal komunikasi perjalanan dalam satu halaman kotak masuk yang terorganisir.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pengguna membuka tab <strong>Pesan</strong> dari bilah navigasi bawah (<code>JelajahNavigation</code>).</li>
+            <li>Pengguna dapat mencari percakapan lewat kolom pencarian atau menyaring berdasarkan tab kategori: <em>Semua Pesan</em>, <em>Guide &amp; Porter</em>, <em>Grup Open Trip</em>, dan <em>Bantuan CS &amp; Ranger</em>.</li>
+            <li>Daftar pesan menampilkan status daring, lencana terverifikasi, jumlah pesan belum dibaca, dan tag jadwal (misal <em>Jadwal: 24 Okt</em> atau <em>Resmi</em>), lalu mengetuk item untuk masuk ke ruang obrolan langsung.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Memudahkan wisatawan memisahkan komunikasi pribadi dengan pemandu, koordinasi grup <em>open trip</em>, dan layanan bantuan resmi balai konservasi.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitur 11 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 11</span>
+        <span class="feature-name">Chat Koordinasi dengan Guide Lokal</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/11_chat.png" alt="Chat Guide Lokal" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Chat Guide<br>(<code>ChatScreen</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.11 Ruang percakapan langsung antara wisatawan dan pemandu lokal.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Menyediakan kanal komunikasi dua arah secara langsung antara wisatawan dan pemandu/driver jeep yang bertugas.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pengguna membuka halaman <code>ChatScreen</code> melalui <em>Messages Hub</em>, tombol <em>Hubungi Guide</em> di Beranda, atau dari kartu Tiket Aktif.</li>
+            <li>Pengguna melihat informasi pemandu (misalnya detail kendaraan Jeep, nomor plat, dan kondisi suhu lapangan).</li>
+            <li>Pengguna mengetik pesan di kolom input dan mengirimkannya; sistem otomatis menggulir daftar pesan ke pesan terbaru dan menampilkan balasan simulasi dari pemandu.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Memastikan koordinasi penjemputan, perlengkapan wajib, dan kondisi cuaca terkini tersampaikan dengan cepat sebelum keberangkatan.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitur 12 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 12</span>
+        <span class="feature-name">Panduan Titik Kumpul Berbasis Peta Interaktif</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/12_titik_kumpul.png" alt="Panduan Titik Kumpul" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Titik Kumpul<br>(<code>TitikKumpulScreen</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.12 Peta OpenStreetMap penanda Pos 1 Cemoro Lawang dan informasi kumpul.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Menampilkan peta interaktif OpenStreetMap beserta penanda lokasi titik kumpul resmi dan informasi waktu pertemuan.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pengguna membuka <code>TitikKumpulScreen</code> dari detail tiket aktif.</li>
+            <li>Layar merender peta interaktif menggunakan <code>FlutterMap</code> (<code>flutter_map</code> &amp; <code>latlong2</code>) dengan pin penanda <em>Pos 1 Cemoro Lawang</em> pada koordinat <code>(-7.9425, 112.9530)</code>.</li>
+            <li>Pengguna dapat melakukan geser (<em>drag</em>) dan perbesar/perkecil (<em>pinch zoom</em>) peta, membaca alamat lengkap pos retribusi serta jam kumpul (02:30 WIB), dan membuka navigasi eksternal.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Mengurangi risiko wisatawan tersesat saat menuju titik pertemuan di dini hari atau di area dengan visibilitas rendah.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitur 13 -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <span class="feature-num">Fitur 13</span>
+        <span class="feature-name">Profil Pengguna, Mode Mitra &amp; Peringatan Dini (EWS)</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="screenshot-slot">
+            <!-- <img src="screenshots/13_profile.png" alt="Halaman Profil" /> -->
+            <strong>[Screenshot]</strong><br>Halaman Profil<br>(<code>ProfileScreen</code>)
+          </div>
+          <div class="screenshot-caption">Gambar 2.13 Halaman profil, pengalih mode guide/mitra, NusaPoints, dan pengaturan EWS.</div>
+        </div>
+        <div class="feature-desc">
+          <p><strong>Fungsi Fitur:</strong> Mengelola identitas akun pengguna, peralihan peran ke mode pemandu/mitra, poin loyalitas, serta pengaturan keamanan perjalanan.</p>
+          <p><strong>Alur Penggunaan:</strong></p>
+          <ul>
+            <li>Pengguna membuka tab <strong>Profil</strong> dari bilah navigasi bawah (<code>JelajahNavigation</code>).</li>
+            <li>Pengguna dapat melihat kartu identitas, mengaktifkan sakelar <em>Mode Guide / Mitra</em> (dengan syarat sertifikasi HPI/APGI), menukarkan <em>1.250 NusaPoints</em> menjadi voucher perjalanan, serta mengatur fitur <em>Early Warning System (EWS)</em> dan preferensi akun.</li>
+            <li>Pengguna dapat menekan tombol <strong>Keluar</strong> untuk mereset sesi lokal (<code>AppPreferences.clearAll()</code>) dan kembali ke layar awal.</li>
+          </ul>
+          <p><strong>Kegunaan:</strong> Memberikan kontrol penuh atas akun, insentif poin perjalanan bagi wisatawan, serta kesiapsiagaan bencana/cuaca melalui fitur EWS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

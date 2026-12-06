@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentasi Proyek — Jelajah Nusa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #006B5F;
+      --primary-dark: #004D44;
+      --primary-light: #E6F4F1;
+      --mint: #10B981;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --text-dark: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #0F172A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Controls bar (screen only) */
+    .controls {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+    }
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .ctrl-btn:hover {
+      background: var(--primary);
+    }
+    .ctrl-btn.primary {
+      background: var(--primary);
+    }
+    .ctrl-btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 16px 84px;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      padding: 46px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .controls {
+        display: none !important;
+      }
+      .deck {
+        padding: 0;
+        gap: 0;
+      }
+      .slide {
+        width: 13.333in;
+        height: 7.5in;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+      }
+    }
+
+    /* Slide Header & Footer */
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .slide-brand {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    h1.slide-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.6px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .slide-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: auto;
+    }
+
+    /* Slide 1: Cover */
+    .slide-cover {
+      background: linear-gradient(135deg, #022C22 0%, #004D44 55%, #006B5F 100%);
+      color: #FFFFFF;
+      padding: 56px 64px;
+    }
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+      height: 100%;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #A7F3D0;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .cover-h1 {
+      font-size: 58px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .cover-tag {
+      font-size: 20px;
+      color: #D1FAE5;
+      line-height: 1.5;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+    .cover-meta {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .cover-visual {
+      position: relative;
+      height: 520px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    .cover-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cover-visual-caption {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(2, 44, 34, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #ECFDF5;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-accent {
+      border-top: 4px solid var(--primary);
+    }
+    .card-warn {
+      border-top: 4px solid var(--amber);
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .card p, .card li {
+      font-size: 14.5px;
+      color: var(--text-body);
+      line-height: 1.55;
+    }
+    .card ul {
+      padding-left: 18px;
+    }
+
+    /* Architecture & Flow */
+    .arch-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .arch-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tech-tag {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .tech-tag span {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      margin: 16px 0;
+    }
+    .flow-step {
+      background: var(--primary-light);
+      border: 1px solid #99F6E4;
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .flow-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      margin: 0 auto 4px;
+    }
+    .flow-step h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .flow-step p {
+      font-size: 12px;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+
+    /* Demo Cards with real assets */
+    .demo-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .demo-img {
+      height: 150px;
+      width: 100%;
+      object-fit: cover;
+    }
+    .demo-body {
+      padding: 16px 18px;
+    }
+    .demo-body h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .demo-body p {
+      font-size: 13.5px;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    .highlight-strip {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      font-size: 14.5px;
+      color: var(--text-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <button class="ctrl-btn" onclick="scrollSlide(-1)">← Sebelumnya</button>
+    <span id="slideCounter">Slide 1 / 9</span>
+    <button class="ctrl-btn" onclick="scrollSlide(1)">Berikutnya →</button>
+    <button class="ctrl-btn primary" onclick="window.print()">Cetak / Simpan PDF (16:9)</button>
+  </div>
+
+  <div class="deck">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover" id="slide-1">
+      <div class="cover-grid">
+        <div>
+          <div class="cover-badge">Presentasi Proyek Akhir • Gelar Karya</div>
+          <h1 class="cover-h1">JELAJAH NUSA</h1>
+          <p class="cover-tag">
+            Eksplorasi Keindahan Nusantara — Platform Wisata Alam Terintegrasi dengan Pemandu Lokal Terverifikasi, Tiket Resmi, dan Panduan Keamanan Perjalanan.
+          </p>
+          <div class="cover-meta">
+            <strong>Tim Pengembang:</strong><br>
+            1. [Nama Lengkap Anggota 1] — [NIM]<br>
+            2. [Nama Lengkap Anggota 2] — [NIM]<br>
+            3. [Nama Lengkap Anggota 3] — [NIM]<br>
+            <span style="color:#A7F3D0;">[Nama Mata Kuliah] • [Program Studi / Universitas] • 2026</span>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/images/featured_bromo.png" alt="Bromo Sunrise" />
+          <div class="cover-visual-caption">
+            <strong>Aplikasi Mobile Flutter</strong><br>
+            13 Layar Fungsional • E-Tiket PDF Code-128 • Peta OpenStreetMap
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: LATAR BELAKANG & MASALAH -->
+    <section class="slide" id="slide-2">
+      <div>
+        <div class="slide-top">
+          <span class="pill">01 • Latar Belakang &amp; Masalah</span>
+          <span class="slide-brand">Jelajah Nusa</span>
+        </div>
+        <h1 class="slide-title">Tantangan Nyata Wisata Alam di Indonesia</h1>
+        <p class="slide-sub">Potensi wisata alam Nusantara tinggi, namun pengalaman perencanaan hingga lapangan masih terpecah.</p>
+
+        <div class="grid-3">
+          <div class="card card-warn">
+            <div class="card-icon">1</div>
+            <h3>Fragmentasi Pemesanan</h3>
+            <p>Wisatawan harus berpindah-pindah platform untuk mengurus tiket masuk resmi kawasan (Simaksi/TNBTS), sewa jeep/guide, dan navigasi lokasi.</p>
+          </div>
+          <div class="card card-warn">
+            <div class="card-icon">2</div>
+            <h3>Risiko Legalitas Pemandu</h3>
+            <p>Sulit membedakan pemandu resmi berlisensi (HPI / APGI) dengan perantara tidak resmi (calo), memicu ketidakpastian harga dan standar keselamatan.</p>
+          </div>
+          <div class="card card-warn">
+            <div class="card-icon">3</div>
+            <h3>Kendala Koordinasi Dini Hari</h3>
+            <p>Perjalanan seperti <em>Bromo Sunrise</em> dimulai pukul 02.30 WIB dalam kondisi gelap &amp; berkabut; wisatawan sering bingung titik kumpul dan minim proteksi asuransi.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Jelajah Nusa — Eksplorasi Keindahan Nusantara</span>
+        <span>Slide 2 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SOLUSI & TARGET PENGGUNA -->
+    <section class="slide" id="slide-3">
+      <div>
+        <div class="slide-top">
+          <span class="pill">02 • Solusi &amp; Target Pengguna</span>
+          <span class="slide-brand">Jelajah Nusa</span>
+        </div>
+        <h1 class="slide-title">Satu Ekosistem Terpadu untuk Wisata Aman &amp; Legal</h1>
+        <p class="slide-sub">Menghubungkan wisatawan, pemandu bersertifikat, dan pengelola kawasan dalam satu alur digital.</p>
+
+        <div class="grid-2">
+          <div class="card card-accent">
+            <h3>Solusi Inti Jelajah Nusa</h3>
+            <ul>
+              <li><strong>Personalisasi &amp; Keamanan Awal:</strong> Pilihan destinasi, peran (Wisatawan/Mitra), serta sakelar GPS &amp; peringatan cuaca.</li>
+              <li><strong>Pemandu Terverifikasi:</strong> Lencana resmi <em>HPI Terverifikasi</em>, <em>APGI Certified</em>, dan <em>Mitra Resmi TNBTS</em>.</li>
+              <li><strong>Booking &amp; Pembayaran 2 Tahap:</strong> Formulir tervalidasi NIK + asuransi <em>JelajahSafe</em> + pembayaran QRIS bertimer.</li>
+              <li><strong>Tiket &amp; Koordinasi Lapangan:</strong> QR Pass, E-Tiket PDF offline (Code-128), Pusat Pesan, Chat Guide, dan Peta Titik Kumpul.</li>
+            </ul>
+          </div>
+          <div class="card card-accent">
+            <h3>Target Pengguna Utama</h3>
+            <ul>
+              <li><strong>Wisatawan Domestik &amp; Petualang Alam:</strong> Pendaki, solo traveler, dan rombongan yang butuh kepastian tiket resmi &amp; guide terpercaya.</li>
+              <li><strong>Pemandu Lokal &amp; Operator Jeep/Trip:</strong> Anggota HPI/APGI yang membutuhkan kanal pemasaran dan komunikasi langsung dengan peserta.</li>
+              <li><strong>Pengelola Kawasan &amp; Petugas Gerbang:</strong> Memvalidasi tiket elektronik (QR Pass &amp; Barcode PDF) secara cepat di pos retribusi.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Jelajah Nusa — Eksplorasi Keindahan Nusantara</span>
+        <span>Slide 3 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ARSITEKTUR & TEKNOLOGI -->
+    <section class="slide" id="slide-4">
+      <div>
+        <div class="slide-top">
+          <span class="pill">03 • Arsitektur &amp; Tech Stack</span>
+          <span class="slide-brand">Jelajah Nusa</span>
+        </div>
+        <h1 class="slide-title">Arsitektur Feature-First &amp; Pustaka Utama</h1>
+        <p class="slide-sub">Struktur kode modular di <code>lib/features/</code> untuk kemudahan pengembangan kolaboratif dan skalabilitas.</p>
+
+        <div class="grid-2">
+          <div class="arch-box">
+            <h3>Struktur Modul Aplikasi (<code>lib/</code>)</h3>
+            <div class="tag-list">
+              <div class="tech-tag"><span>auth/</span> Login, Register, Profile</div>
+              <div class="tech-tag"><span>home/</span> Splash, Onboarding, Beranda</div>
+              <div class="tech-tag"><span>booking/</span> Detail, Pesan, Bayar, Tiket, PDF</div>
+              <div class="tech-tag"><span>guide/</span> Messages Hub &amp; Live Chat</div>
+              <div class="tech-tag"><span>safety/</span> Peta Titik Kumpul</div>
+              <div class="tech-tag"><span>core/</span> Theme, Colors, SharedPreferences</div>
+              <div class="tech-tag"><span>shared/</span> Bottom Nav &amp; Kartu Destinasi</div>
+            </div>
+          </div>
+          <div class="arch-box">
+            <h3>Teknologi &amp; Package (<code>pubspec.yaml</code>)</h3>
+            <div class="tag-list">
+              <div class="tech-tag"><span>Flutter &amp; Dart</span> SDK ^3.13.4</div>
+              <div class="tech-tag"><span>flutter_map &amp; latlong2</span> Peta OpenStreetMap</div>
+              <div class="tech-tag"><span>pdf &amp; printing</span> E-Tiket A5 + Barcode Code-128</div>
+              <div class="tech-tag"><span>shared_preferences</span> State Onboarding &amp; Login</div>
+              <div class="tech-tag"><span>google_fonts</span> Tipografi Plus Jakarta Sans</div>
+              <div class="tech-tag"><span>flutter_svg</span> Ikon Vektor Presisi</div>
+              <div class="tech-tag"><span>url_launcher</span> Navigasi Peta Eksternal</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight-strip" style="margin-top: 22px;">
+          <strong>Pengujian Terverifikasi:</strong> Seluruh alur utama telah diuji melalui widget test otomatis (<code>test/screens_test.dart</code>) untuk memastikan setiap layar tampil tanpa <em>overflow</em>.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Jelajah Nusa — Eksplorasi Keindahan Nusantara</span>
+        <span>Slide 4 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: ALUR KERJA PENGGUNA -->
+    <section class="slide" id="slide-5">
+      <div>
+        <div class="slide-top">
+          <span class="pill">04 • Alur Kerja Aplikasi</span>
+          <span class="slide-brand">Jelajah Nusa</span>
+        </div>
+        <h1 class="slide-title">Alur Perjalanan Pengguna (End-to-End Flow)</h1>
+        <p class="slide-sub">Dari persiapan awal sebelum berangkat hingga koordinasi langsung di lokasi wisata.</p>
+
+        <div class="flow-row">
+          <div class="flow-step">
+            <div class="flow-num">1</div>
+            <h4>Onboarding</h4>
+            <p>Pilih destinasi minat, peran akun &amp; aktifkan GPS/Cuaca</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">2</div>
+            <h4>Autentikasi</h4>
+            <p>Masuk, Daftar akun baru, atau Jelajahi sebagai Tamu</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3</div>
+            <h4>Eksplorasi</h4>
+            <p>Filter wilayah &amp; kategori, pilih destinasi &amp; guide resmi</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">4</div>
+            <h4>Pemesanan</h4>
+            <p>Isi data NIK, pilih tanggal, tambah asuransi JelajahSafe</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">5</div>
+            <h4>Pembayaran</h4>
+            <p>Pilih QRIS / E-Wallet dengan timer transaksi 15 menit</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">6</div>
+            <h4>Lapangan</h4>
+            <p>QR Pass, E-Tiket PDF, Chat Guide &amp; Peta Titik Kumpul</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 22px;">
+          <div class="card">
+            <h3>Navigasi Utama (4 Tab Bawah)</h3>
+            <p>Pengguna berpindah cepat antar <strong>Beranda</strong> (<code>/home</code>), <strong>Tiket Saya</strong> (<code>/tickets</code>), <strong>Pesan</strong> (<code>/messages</code>), dan <strong>Profil</strong> (<code>/profile</code>) melalui bilah navigasi <code>JelajahBottomNav</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Dukungan Mode Luring &amp; Keamanan</h3>
+            <p>E-Tiket PDF dapat diunduh sebelum berangkat agar tetap siap ditunjukkan di pos retribusi meski sinyal gunung terbatas, disertai sakelar <em>Early Warning System (EWS)</em>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Jelajah Nusa — Eksplorasi Keindahan Nusantara</span>
+        <span>Slide 5 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: HASIL & DEMO 1 (EKSPLORASI) -->
+    <section class="slide" id="slide-6">
+      <div>
+        <div class="slide-top">
+          <span class="pill">05 • Hasil &amp; Demonstrasi (1/3)</span>
+          <span class="slide-brand">Jelajah Nusa</span>
+        </div>
+        <h1 class="slide-title">Onboarding, Autentikasi &amp; Beranda Eksplorasi</h1>
+        <p class="slide-sub">Menampilkan destinasi unggulan Nusantara beserta pemandu lokal bersertifikat resmi.</p>
+
+        <div class="grid-3">
+          <div class="demo-card">
+            <img class="demo-img" src="../assets/images/dest_rinjani.png" alt="Gunung Rinjani" />
+            <div class="demo-body">
+              <h4>Onboarding 3 Tahap</h4>
+              <p><code>OnboardingPreferenceScreen</code> &amp; <code>OnboardingRoleScreen</code> memetakan minat (Bromo, Bajo, Jogja, Rinjani) dan mengaktifkan izin keamanan GPS/Cuaca.</p>
+            </div>
+          </div>
+          <div class="demo-card">
+            <img class="demo-img" src="../assets/images/dest_kelingking.png" alt="Pantai Kelingking" />
+            <div class="demo-body">
+              <h4>Beranda &amp; Filter Kategori</h4>
+              <p><code>HomeScreen</code> menyediakan filter wilayah, pencarian instan, chip kategori (<em>Gunung</em>, <em>Pantai</em>, <em>Tour Guide</em>, <em>Bundling</em>, <em>Open Trip</em>), serta indikator tantangan medan.</p>
+            </div>
+          </div>
+          <div class="demo-card">
+            <img class="demo-img" src="../assets/images/guide_cak_subur.png" alt="Cak Subur Bromo" />
+            <div class="demo-body">
+              <h4>Pemandu Terverifikasi</h4>
+              <p>Menampilkan profil pemandu resmi seperti <strong>Cak Subur Bromo</strong> (<em>HPI Terverifikasi</em>) dan <strong>Rinjani Guide Team</strong> (<em>APGI Certified</em>) lengkap dengan tarif transparan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Jelajah Nusa — Eksplorasi Keindahan Nusantara</span>
+        <span>Slide 6 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: HASIL & DEMO 2 (BOOKING & E-TIKET) -->
+    <section class="slide" id="slide-7">
+      <div>
+        <div class="slide-top">
+          <span class="pill">05 • Hasil &amp; Demonstrasi (2/3)</span>
+          <span class="slide-brand">Jelajah Nusa</span>
+        </div>
+        <h1 class="slide-title">Pemesanan, Pembayaran &amp; E-Tiket Resmi PDF</h1>
+        <p class="slide-sub">Proses reservasi terstruktur 2 tahap hingga penerbitan tiket digital berbarcode.</p>
+
+        <div class="grid-3">
+          <div class="card card-accent">
+            <h3>1. Detail &amp; Booking (Tahap 1/2)</h3>
+            <p><code>TourDescriptionPage</code> memaparkan fasilitas resmi (Simaksi TNBTS, Jeep 4x4 PP, pemandu). Pada <code>BookingPage</code>, pengguna mengisi Nama, WhatsApp, NIK, jumlah peserta, serta opsi asuransi <strong>JelajahSafe</strong> (Rp 15rb/orang).</p>
+          </div>
+          <div class="card card-accent">
+            <h3>2. Pembayaran (Tahap 2/2)</h3>
+            <p><code>PaymentPage</code> menghitung rincian tagihan otomatis (paket, JelajahSafe, admin TNBTS, diskon voucher), menyediakan pilihan QRIS &amp; E-Wallet, serta timer mundur 15 menit menuju <code>PaymentSuccessPage</code>.</p>
+          </div>
+          <div class="card card-accent">
+            <h3>3. QR Pass &amp; E-Tiket PDF</h3>
+            <p><code>MyTicketsScreen</code> menampilkan tab <em>Tiket Aktif</em> dengan dialog QR Pass layar penuh (<code>JN-BRM-9921-OK</code>). <code>TiketScreen</code> menghasilkan file <strong>PDF A5 berbarcode Code-128</strong> siap unduh &amp; bagikan.</p>
+          </div>
+        </div>
+
+        <div class="highlight-strip" style="margin-top: 22px;">
+          <strong>Nilai Tambah Utama:</strong> E-Tiket PDF yang dihasilkan oleh pustaka <code>pdf</code> &amp; <code>printing</code> dapat disimpan secara luring, sangat krusial di area taman nasional dengan sinyal seluler lemah.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Jelajah Nusa — Eksplorasi Keindahan Nusantara</span>
+        <span>Slide 7 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: HASIL & DEMO 3 (KOORDINASI & PROFIL) -->
+    <section class="slide" id="slide-8">
+      <div>
+        <div class="slide-top">
+          <span class="pill">05 • Hasil &amp; Demonstrasi (3/3)</span>
+          <span class="slide-brand">Jelajah Nusa</span>
+        </div>
+        <h1 class="slide-title">Pusat Pesan, Peta Titik Kumpul &amp; Profil Mitra</h1>
+        <p class="slide-sub">Mendukung kelancaran koordinasi di lapangan dan pengelolaan akun wisatawan maupun mitra.</p>
+
+        <div class="grid-3">
+          <div class="card card-accent">
+            <h3>Pusat Pesan &amp; Live Chat</h3>
+            <p><code>MessagesScreen</code> mengelompokkan percakapan (<em>Guide &amp; Porter</em>, <em>Grup Open Trip</em>, <em>Bantuan CS &amp; Ranger</em>). <code>ChatScreen</code> menghubungkan wisatawan langsung dengan driver jeep/guide untuk info plat mobil &amp; cuaca.</p>
+          </div>
+          <div class="card card-accent">
+            <h3>Peta Titik Kumpul Interaktif</h3>
+            <p><code>TitikKumpulScreen</code> merender peta <strong>OpenStreetMap</strong> nyata (<code>flutter_map</code>) dengan penanda <em>Pos 1 Cemoro Lawang</em> (<code>-7.9425, 112.9530</code>), alamat lengkap pos retribusi, dan jam kumpul 02:30 WIB.</p>
+          </div>
+          <div class="card card-accent">
+            <h3>Profil, NusaPoints &amp; EWS</h3>
+            <p><code>ProfileScreen</code> menyediakan sakelar <em>Mode Guide / Mitra</em> (sertifikasi HPI/APGI), penukaran <strong>1.250 NusaPoints</strong>, pengaturan <em>Early Warning System (EWS)</em>, serta tombol keluar yang mereset sesi.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Jelajah Nusa — Eksplorasi Keindahan Nusantara</span>
+        <span>Slide 8 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: KESIMPULAN -->
+    <section class="slide slide-cover" id="slide-9">
+      <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+        <div>
+          <div class="cover-badge">06 • Kesimpulan &amp; Penutup</div>
+          <h1 class="cover-h1" style="font-size:44px; margin-bottom:20px;">Kesimpulan Proyek</h1>
+          <div class="grid-3" style="margin-top:16px;">
+            <div class="cover-meta">
+              <strong style="color:#A7F3D0; font-size:16px;">Terintegrasi End-to-End</strong><br><br>
+              13 layar fungsional menyatukan eksplorasi destinasi, verifikasi pemandu, pemesanan tiket resmi, pembayaran, E-Tiket PDF, chat, dan peta titik kumpul.
+            </div>
+            <div class="cover-meta">
+              <strong style="color:#A7F3D0; font-size:16px;">Aman &amp; Terverifikasi</strong><br><br>
+              Lencana HPI/APGI/TNBTS, proteksi JelajahSafe, validasi QR Pass, E-Tiket luring, serta fitur Early Warning System meningkatkan keamanan wisata alam.
+            </div>
+            <div class="cover-meta">
+              <strong style="color:#A7F3D0; font-size:16px;">Pengembangan Lanjutan</strong><br><br>
+              Siap dikembangkan menuju integrasi API backend, payment gateway QRIS real-time, serta notifikasi push cuaca BMKG.
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid rgba(255,255,255,0.2); padding-top:24px;">
+          <div>
+            <div style="font-size:28px; font-weight:800;">Terima Kasih</div>
+            <div style="color:#D1FAE5; font-size:15px; margin-top:4px;">Siap untuk sesi demonstrasi aplikasi &amp; tanya jawab.</div>
+          </div>
+          <div style="text-align:right; color:#A7F3D0; font-size:14px;">
+            <strong>Jelajah Nusa</strong> • Eksplorasi Keindahan Nusantara
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const totalSlides = 9;
+    let currentSlide = 1;
+
+    function updateCounter() {
+      document.getElementById('slideCounter').textContent = `Slide ${currentSlide} / ${totalSlides}`;
+    }
+
+    function scrollSlide(delta) {
+      currentSlide = Math.min(totalSlides, Math.max(1, currentSlide + delta));
+      document.getElementById(`slide-${currentSlide}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      updateCounter();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') scrollSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') scrollSlide(-1);
+    });
+  </script>
+</body>
+</html>

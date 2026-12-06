@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Guideline Clipbook — Jelajah Nusa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #00A896;
+      --primary-dark: #006B5F;
+      --primary-deep: #022C22;
+      --primary-light: #B4EFD6;
+      --primary-soft: #E6F7F2;
+      --amber: #D08446;
+      --amber-soft: #FFDCC4;
+      --amber-text: #6F3800;
+      --red-soft: #FFDAD6;
+      --red-text: #93000A;
+      --emerald-text: #15503E;
+      --bg: #FAF8FF;
+      --text-dark: #131B2E;
+      --text-body: #3C4946;
+      --text-muted: #6C7A76;
+      --border: #DAE2FD;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #1E293B;
+      color: var(--text-dark);
+      padding: 24px 0 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .toolbar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-print {
+      background: var(--primary-dark);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .btn-print:hover {
+      background: var(--primary);
+    }
+
+    /* A4 Portrait Page (ideal for Heyzine 2-page book spread without cramped margins) */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--bg);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+      padding: 16mm 16mm 22mm; /* Extra bottom margin so Heyzine corner arrows never cover content */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        gap: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .page {
+        box-shadow: none;
+        page-break-after: always;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+    }
+
+    /* Common Page Header & Footer */
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #E2E8F0;
+      padding-bottom: 3.5mm;
+      margin-bottom: 5mm;
+    }
+    .p-sec {
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .p-brand {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .p-title {
+      font-size: 21pt;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.5px;
+      margin-bottom: 2mm;
+    }
+    .p-sub {
+      font-size: 10.5pt;
+      color: var(--text-muted);
+      margin-bottom: 6mm;
+      line-height: 1.45;
+    }
+    .p-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      color: var(--text-muted);
+      border-top: 1px solid #E2E8F0;
+      padding-top: 3mm;
+      margin-top: auto;
+      padding-left: 8mm;
+      padding-right: 8mm; /* Safe space for Heyzine flipbook corner arrows */
+    }
+
+    /* Dark Cover / Back Cover */
+    .page-dark {
+      background: linear-gradient(155deg, var(--primary-deep) 0%, var(--primary-dark) 58%, var(--primary) 100%);
+      color: #FFFFFF;
+      padding: 20mm 18mm 22mm;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--primary-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8mm;
+    }
+    .cover-logo {
+      width: 24mm;
+      height: 24mm;
+      border-radius: 16px;
+      background: #fff;
+      padding: 2.5mm;
+      object-fit: contain;
+      margin-bottom: 6mm;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+    .cover-h1 {
+      font-size: 38pt;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.05;
+      margin-bottom: 4mm;
+    }
+    .cover-tag {
+      font-size: 13pt;
+      color: #D1FAE5;
+      line-height: 1.5;
+      max-width: 155mm;
+    }
+    .cover-hero {
+      width: 100%;
+      height: 82mm;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      margin: 8mm 0;
+    }
+    .cover-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 5mm 6mm;
+      font-size: 10pt;
+      line-height: 1.6;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 5mm;
+      margin-bottom: 4.5mm;
+    }
+    .card h3 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 2.5mm;
+    }
+    .card p, .card li {
+      font-size: 9.8pt;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5mm;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5mm;
+    }
+
+    /* Color Swatches */
+    .swatch {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .swatch-color {
+      height: 18mm;
+      width: 100%;
+    }
+    .swatch-info {
+      padding: 2.5mm 3mm;
+    }
+    .swatch-name {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .swatch-hex {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt;
+      color: var(--text-muted);
+    }
+
+    .bar-603010 {
+      display: flex;
+      height: 10mm;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #CBD5E1;
+      font-size: 8.5pt;
+      font-weight: 700;
+      margin-top: 2mm;
+    }
+
+    /* WCAG Cards */
+    .wcag-card {
+      border-radius: 12px;
+      padding: 4mm 4.5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .wcag-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Type Scale */
+    .type-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 3mm 0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .type-row:last-child {
+      border-bottom: none;
+    }
+    .type-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* Icon Grid */
+    .icon-box {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 4mm;
+      text-align: center;
+    }
+    .icon-box img {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 2mm;
+    }
+    .icon-box div {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+
+    /* UI Component Specimens */
+    .btn-spec {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 10.5pt;
+      display: inline-block;
+    }
+    .btn-spec-outline {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 10.5pt;
+      display: inline-block;
+    }
+    .input-spec {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 10pt;
+      color: var(--text-muted);
+      margin-top: 3mm;
+    }
+    .pill-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 8.5pt;
+      font-weight: 700;
+    }
+
+    /* Tables */
+    table.clean {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.2pt;
+    }
+    table.clean th, table.clean td {
+      padding: 2.6mm 3mm;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+    }
+    table.clean th {
+      color: var(--primary-dark);
+      font-weight: 700;
+      background: #F1F5F9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="btn-print" onclick="window.print()">Cetak / Simpan PDF (A4 Clipbook)</button>
+  </div>
+
+  <!-- PAGE 1: COVER -->
+  <section class="page page-dark">
+    <div>
+      <span class="cover-badge">Design &amp; UI Guideline • v1.0</span>
+      <br>
+      <img class="cover-logo" src="../assets/images/logo_jelajahnusa.png" alt="Logo Jelajah Nusa" />
+      <h1 class="cover-h1">JELAJAH NUSA</h1>
+      <p class="cover-tag">
+        Panduan Identitas Visual, Sistem Desain, dan Standar Antarmuka Aplikasi Wisata Alam Nusantara.
+      </p>
+      <img class="cover-hero" src="../assets/images/featured_bromo.png" alt="Bromo Sunrise" />
+    </div>
+    <div class="cover-box">
+      <strong>Disusun Oleh Tim Pengembang Jelajah Nusa:</strong><br>
+      • [Nama Lengkap Anggota 1] — [NIM]<br>
+      • [Nama Lengkap Anggota 2] — [NIM]<br>
+      • [Nama Lengkap Anggota 3] — [NIM]<br>
+      <span style="color:#B4EFD6;">[Nama Mata Kuliah] • [Program Studi / Universitas] • 2026</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: 01 BRAND & COLORS -->
+  <section class="page">
+    <div>
+      <div class="p-head">
+        <span class="p-sec">01 • Brand &amp; Palet Warna</span>
+        <span class="p-brand">Jelajah Nusa Guideline</span>
+      </div>
+      <h1 class="p-title">Identitas Warna &amp; Aturan 60/30/10</h1>
+      <p class="p-sub">Palet warna terinspirasi dari alam Nusantara (hutan tropis, laut jernih, dan senja pegunungan) yang didefinisikan pada <code>app_colors.dart</code>.</p>
+
+      <div class="card">
+        <h3>Karakter Brand</h3>
+        <p><strong>Terpercaya • Petualang • Aman &amp; Legal.</strong> Setiap warna dirancang untuk memberikan rasa tenang, kejelasan informasi di kondisi cahaya luar ruang, serta membedakan status keamanan.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:4.5mm;">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#00A896;"></div>
+          <div class="swatch-info"><div class="swatch-name">Primary Teal</div><div class="swatch-hex">#00A896</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#006B5F;"></div>
+          <div class="swatch-info"><div class="swatch-name">Primary Dark</div><div class="swatch-hex">#006B5F</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#B4EFD6;"></div>
+          <div class="swatch-info"><div class="swatch-name">Primary Light</div><div class="swatch-hex">#B4EFD6</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#D08446;"></div>
+          <div class="swatch-info"><div class="swatch-name">Accent Amber</div><div class="swatch-hex">#D08446</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FAF8FF; border-bottom:1px solid #E2E8F0;"></div>
+          <div class="swatch-info"><div class="swatch-name">Background</div><div class="swatch-hex">#FAF8FF</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#131B2E;"></div>
+          <div class="swatch-info"><div class="swatch-name">Text Dark</div><div class="swatch-hex">#131B2E</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Proporsi Penggunaan Warna (60 / 30 / 10)</h3>
+        <div class="bar-603010">
+          <div style="width:60%; background:#FAF8FF; color:#131B2E; display:flex; align-items:center; justify-content:center;">60% Background (#FAF8FF)</div>
+          <div style="width:30%; background:#006B5F; color:#fff; display:flex; align-items:center; justify-content:center;">30% Teal (#006B5F)</div>
+          <div style="width:10%; background:#D08446; color:#fff; display:flex; align-items:center; justify-content:center;">10%</div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot"><span>Jelajah Nusa · Design Guideline v1.0</span><span>Halaman 2</span></div>
+  </section>
+
+  <!-- PAGE 3: 01 WCAG CONTRAST -->
+  <section class="page">
+    <div>
+      <div class="p-head">
+        <span class="p-sec">01 • Kontras Teks (WCAG)</span>
+        <span class="p-brand">Jelajah Nusa Guideline</span>
+      </div>
+      <h1 class="p-title">Standar Keterbacaan &amp; Status</h1>
+      <p class="p-sub">Kombinasi teks dan latar belakang memenuhi standar kontras WCAG AA/AAA agar tetap terbaca jelas di bawah sinar matahari maupun dini hari.</p>
+
+      <div style="display:flex; flex-direction:column; gap:3.5mm;">
+        <div class="wcag-card" style="background:#FAF8FF; color:#131B2E;">
+          <div><strong>Text Dark (#131B2E) di Background (#FAF8FF)</strong><br><span style="font-size:9pt;">Judul utama, nama destinasi, dan teks utama layar.</span></div>
+          <span class="wcag-badge" style="background:#E2E8F0;">16.5:1 AAA</span>
+        </div>
+        <div class="wcag-card" style="background:#FFFFFF; color:#3C4946;">
+          <div><strong>Text Body (#3C4946) di Surface (#FFFFFF)</strong><br><span style="font-size:9pt;">Deskripsi paket wisata, paragraf, dan detail fasilitas.</span></div>
+          <span class="wcag-badge" style="background:#E2E8F0;">9.2:1 AAA</span>
+        </div>
+        <div class="wcag-card" style="background:#006B5F; color:#FFFFFF;">
+          <div><strong>White (#FFFFFF) di Primary Dark (#006B5F)</strong><br><span style="font-size:9pt;">Tombol aksi utama, header kartu, dan penanda peta.</span></div>
+          <span class="wcag-badge">6.3:1 AA+</span>
+        </div>
+        <div class="wcag-card" style="background:#B4EFD6; color:#15503E;">
+          <div><strong>Emerald Dark (#15503E) di Primary Light (#B4EFD6)</strong><br><span style="font-size:9pt;">Badge HPI Terverifikasi, Tiket Aktif, dan JelajahSafe.</span></div>
+          <span class="wcag-badge" style="background:rgba(21,80,62,0.12);">7.8:1 AAA</span>
+        </div>
+        <div class="wcag-card" style="background:#FFDCC4; color:#6F3800;">
+          <div><strong>Amber Deep (#6F3800) di Amber Soft (#FFDCC4)</strong><br><span style="font-size:9pt;">Peringatan batas waktu pembayaran &amp; info cuaca.</span></div>
+          <span class="wcag-badge" style="background:rgba(111,56,0,0.12);">7.4:1 AAA</span>
+        </div>
+        <div class="wcag-card" style="background:#FFDAD6; color:#93000A;">
+          <div><strong>Red Deep (#93000A) di Red Soft (#FFDAD6)</strong><br><span style="font-size:9pt;">Badge tingkat kesulitan berat (Gunung Rinjani 3.726 mdpl).</span></div>
+          <span class="wcag-badge" style="background:rgba(147,0,10,0.12);">7.1:1 AAA</span>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot"><span>Jelajah Nusa · Design Guideline v1.0</span><span>Halaman 3</span></div>
+  </section>
+
+  <!-- PAGE 4: 02 TYPOGRAPHY -->
+  <section class="page">
+    <div>
+      <div class="p-head">
+        <span class="p-sec">02 • Tipografi</span>
+        <span class="p-brand">Jelajah Nusa Guideline</span>
+      </div>
+      <h1 class="p-title">Keluarga Font &amp; Skala Teks</h1>
+      <p class="p-sub">Menggunakan <strong>Plus Jakarta Sans</strong> untuk keterbacaan modern yang hangat, serta <strong>JetBrains Mono</strong> khusus untuk kode booking.</p>
+
+      <div class="card" style="display:flex; align-items:center; gap:8mm; background:var(--primary-soft); border-color:#99F6E4;">
+        <div style="font-size:52pt; font-weight:800; color:var(--primary-dark); line-height:1;">Aa</div>
+        <div>
+          <h3 style="margin-bottom:1mm;">Plus Jakarta Sans</h3>
+          <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz • 0123456789<br><strong>Weights:</strong> Regular (400), Medium (500), SemiBold (600), Bold (700)</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="type-row">
+          <div style="font-size:20pt; font-weight:700; letter-spacing:-0.5px;">Jelajahi Keindahan</div>
+          <div class="type-meta">Display / Page Title • 24px Bold</div>
+        </div>
+        <div class="type-row">
+          <div style="font-size:15pt; font-weight:700;">Destinasi Populer</div>
+          <div class="type-meta">Section Header • 18px Bold</div>
+        </div>
+        <div class="type-row">
+          <div style="font-size:13pt; font-weight:600;">Bromo Sunrise + Jeep TNBTS</div>
+          <div class="type-meta">Card Title • 15px SemiBold</div>
+        </div>
+        <div class="type-row">
+          <div style="font-size:11pt; font-weight:400; color:var(--text-body);">Pemandu lokal berlisensi resmi HPI &amp; APGI.</div>
+          <div class="type-meta">Body Text • 14px Regular</div>
+        </div>
+        <div class="type-row">
+          <div style="font-size:9.5pt; font-weight:600; color:var(--text-muted);">Tahap 1/2 • 2 Orang • 02:30 WIB</div>
+          <div class="type-meta">Caption / Meta • 11.5px Medium</div>
+        </div>
+        <div class="type-row">
+          <div style="font-family:'JetBrains Mono', monospace; font-size:12pt; font-weight:700; letter-spacing:1.2px;">JN-BRM-9921-OK</div>
+          <div class="type-meta">Kode Tiket (Mono) • 14px Bold</div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot"><span>Jelajah Nusa · Design Guideline v1.0</span><span>Halaman 4</span></div>
+  </section>
+
+  <!-- PAGE 5: 03 ICONOGRAPHY & PHOTOGRAPHY -->
+  <section class="page">
+    <div>
+      <div class="p-head">
+        <span class="p-sec">03 • Ikonografi &amp; Fotografi</span>
+        <span class="p-brand">Jelajah Nusa Guideline</span>
+      </div>
+      <h1 class="p-title">Ikon Vektor SVG &amp; Gaya Foto</h1>
+      <p class="p-sub">Seluruh ikon di folder <code>assets/icons/</code> menggunakan gaya vektor garis yang bersih dan konsisten untuk mendukung navigasi cepat.</p>
+
+      <div class="grid-3" style="margin-bottom:5mm;">
+        <div class="icon-box"><img src="../assets/icons/ic_mountain.svg" alt="Gunung" /><div>Gunung (ic_mountain)</div></div>
+        <div class="icon-box"><img src="../assets/icons/ic_beach.svg" alt="Pantai" /><div>Pantai (ic_beach)</div></div>
+        <div class="icon-box"><img src="../assets/icons/ic_guide.svg" alt="Guide" /><div>Guide (ic_guide)</div></div>
+        <div class="icon-box"><img src="../assets/icons/ic_shield_check.svg" alt="Shield" /><div>Keamanan (ic_shield_check)</div></div>
+        <div class="icon-box"><img src="../assets/icons/ic_ticket.svg" alt="Ticket" /><div>Tiket (ic_ticket)</div></div>
+        <div class="icon-box"><img src="../assets/icons/ic_gps.svg" alt="GPS" /><div>Lokasi GPS (ic_gps)</div></div>
+      </div>
+
+      <div class="card">
+        <h3>Standar Fotografi Destinasi &amp; Pemandu</h3>
+        <div class="grid-2" style="margin-top:2mm;">
+          <div>
+            <img src="../assets/images/dest_rinjani.png" style="width:100%; height:44mm; object-fit:cover; border-radius:10px; margin-bottom:2mm;" alt="Rinjani" />
+            <p><strong>Foto Destinasi:</strong> Pencahayaan natural, resolusi tajam, dan menampilkan karakter lanskap asli.</p>
+          </div>
+          <div>
+            <img src="../assets/images/guide_cak_subur.png" style="width:100%; height:44mm; object-fit:cover; border-radius:10px; margin-bottom:2mm;" alt="Cak Subur" />
+            <p><strong>Foto Pemandu Lokal:</strong> Wajah terlihat jelas, ramah, dan mencerminkan profesionalitas mitra HPI/APGI.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot"><span>Jelajah Nusa · Design Guideline v1.0</span><span>Halaman 5</span></div>
+  </section>
+
+  <!-- PAGE 6: 04 COMPONENTS -->
+  <section class="page">
+    <div>
+      <div class="p-head">
+        <span class="p-sec">04 • Komponen UI</span>
+        <span class="p-brand">Jelajah Nusa Guideline</span>
+      </div>
+      <h1 class="p-title">Sistem Komponen Antarmuka</h1>
+      <p class="p-sub">Komponen utama yang digunakan berulang di seluruh fitur aplikasi agar interaksi terasa seragam.</p>
+
+      <div class="card">
+        <h3>1. Tombol Aksi &amp; Input Field (<code>app_theme.dart</code>)</h3>
+        <div style="display:flex; gap:4mm; align-items:center; flex-wrap:wrap;">
+          <span class="btn-spec">Pesan Sekarang →</span>
+          <span class="btn-spec-outline">Jelajahi Sebagai Tamu</span>
+        </div>
+        <div class="input-spec">🔍 Cari destinasi, gunung, atau guide...</div>
+      </div>
+
+      <div class="card">
+        <h3>2. Lencana Verifikasi &amp; Status</h3>
+        <div style="display:flex; gap:3mm; flex-wrap:wrap; margin-top:2mm;">
+          <span class="pill-badge" style="background:#B4EFD6; color:#15503E;">● TIKET AKTIF &amp; VALID</span>
+          <span class="pill-badge" style="background:#B4EFD6; color:#006B5F;">✓ HPI Terverifikasi</span>
+          <span class="pill-badge" style="background:#00A896; color:#FFFFFF;">APGI Certified</span>
+          <span class="pill-badge" style="background:#FFDAD6; color:#93000A;">Tantangan Berat • 3.726 mdpl</span>
+          <span class="pill-badge" style="background:#FFDCC4; color:#6F3800;">Tahap 1/2</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Bilah Navigasi Bawah (<code>JelajahBottomNav</code>)</h3>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); text-align:center; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:3.5mm 2mm; font-size:9pt; font-weight:700;">
+          <div style="color:#006B5F;">● Beranda</div>
+          <div style="color:#6C7A76;">Tiket</div>
+          <div style="color:#6C7A76;">Pesan</div>
+          <div style="color:#6C7A76;">Profil</div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot"><span>Jelajah Nusa · Design Guideline v1.0</span><span>Halaman 6</span></div>
+  </section>
+
+  <!-- PAGE 7: 04 DO & DON'T -->
+  <section class="page">
+    <div>
+      <div class="p-head">
+        <span class="p-sec">04 • Aturan Penggunaan (Do &amp; Don't)</span>
+        <span class="p-brand">Jelajah Nusa Guideline</span>
+      </div>
+      <h1 class="p-title">Panduan Benar vs Salah</h1>
+      <p class="p-sub">Menjaga konsistensi identitas visual Jelajah Nusa pada aplikasi maupun materi publikasi.</p>
+
+      <div class="grid-2">
+        <div class="card" style="border-top:4px solid #15503E;">
+          <h3 style="color:#15503E;">✓ LAKUKAN (DO)</h3>
+          <ul style="padding-left:16px; display:flex; flex-direction:column; gap:2.5mm;">
+            <li>Gunakan <strong>#00A896 / #006B5F</strong> untuk tombol aksi utama dan elemen interaktif penting.</li>
+            <li>Berikan ruang kosong (<em>clear space</em>) di sekitar logo utama minimal 25% dari lebar logo.</li>
+            <li>Selalu tampilkan lencana verifikasi resmi (<strong>HPI / APGI / TNBTS</strong>) pada kartu mitra.</li>
+            <li>Pertahankan sudut membulat <strong>12px</strong> untuk tombol dan <strong>14–16px</strong> untuk kartu.</li>
+            <li>Gunakan <code>JetBrains Mono</code> untuk kode tiket agar angka dan huruf mudah dibedakan.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top:4px solid #93000A;">
+          <h3 style="color:#93000A;">✕ HINDARI (DON'T)</h3>
+          <ul style="padding-left:16px; display:flex; flex-direction:column; gap:2.5mm;">
+            <li>Jangan mengubah warna logo atau menggunakan warna neon yang merusak kontras teks.</li>
+            <li>Jangan memanjangkan atau memipihkan rasio aspek logo dan foto destinasi.</li>
+            <li>Jangan menumpuk teks putih langsung di atas foto terang tanpa lapisan gradien gelap.</li>
+            <li>Jangan menyembunyikan informasi biaya tambahan (admin TNBTS / JelajahSafe) saat checkout.</li>
+            <li>Jangan mencampur lebih dari dua gaya ikon berbeda dalam satu bilah navigasi.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot"><span>Jelajah Nusa · Design Guideline v1.0</span><span>Halaman 7</span></div>
+  </section>
+
+  <!-- PAGE 8: 05 LAYOUT & SPACING -->
+  <section class="page">
+    <div>
+      <div class="p-head">
+        <span class="p-sec">05 • Layout, Grid &amp; Spacing</span>
+        <span class="p-brand">Jelajah Nusa Guideline</span>
+      </div>
+      <h1 class="p-title">Struktur Tata Letak Mobile</h1>
+      <p class="p-sub">Menggunakan sistem kelipatan <strong>4px / 8px</strong> dengan target layar referensi <code>393 × 852 px</code>.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Skala Jarak (Spacing Scale)</h3>
+          <table class="clean">
+            <thead><tr><th>Token</th><th>Nilai</th><th>Penggunaan</th></tr></thead>
+            <tbody>
+              <tr><td>XS</td><td><code>4 px</code></td><td>Jarak judul &amp; subjudul</td></tr>
+              <tr><td>SM</td><td><code>8 px</code></td><td>Jarak antar chip / badge</td></tr>
+              <tr><td>MD</td><td><code>12 px</code></td><td>Padding dalam kartu kecil</td></tr>
+              <tr><td>LG</td><td><code>16 px</code></td><td>Margin kiri/kanan layar</td></tr>
+              <tr><td>XL</td><td><code>24 px</code></td><td>Jarak antar blok konten</td></tr>
+              <tr><td>Bottom</td><td><code>112 px</code></td><td>Ruang aman sticky nav</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Radius Sudut (Border Radius)</h3>
+          <table class="clean">
+            <thead><tr><th>Komponen</th><th>Radius</th></tr></thead>
+            <tbody>
+              <tr><td>Tombol &amp; Input</td><td><code>12 px</code></td></tr>
+              <tr><td>Kartu Paket / Info</td><td><code>14 – 16 px</code></td></tr>
+              <tr><td>Dialog &amp; Brand Card</td><td><code>24 px</code></td></tr>
+              <tr><td>Pill / Badge / CTA</td><td><code>9999 px</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Aturan Grid</h3>
+        <p>Margin horizontal standar pada seluruh halaman utama (<code>HomeScreen</code>, <code>BookingPage</code>, <code>MyTicketsScreen</code>, <code>ProfileScreen</code>) adalah <strong>16 px</strong>. Kisi destinasi pada <em>onboarding</em> menggunakan 2 kolom simetris.</p>
+      </div>
+    </div>
+    <div class="p-foot"><span>Jelajah Nusa · Design Guideline v1.0</span><span>Halaman 8</span></div>
+  </section>
+
+  <!-- PAGE 9: 06 MOTION & INTERACTION -->
+  <section class="page">
+    <div>
+      <div class="p-head">
+        <span class="p-sec">06 • Motion &amp; Interaksi</span>
+        <span class="p-brand">Jelajah Nusa Guideline</span>
+      </div>
+      <h1 class="p-title">Animasi &amp; Transisi Layar</h1>
+      <p class="p-sub">Gerak antarmuka dibuat halus, cepat, dan fungsional untuk memberi umpan balik langsung tanpa menghambat pengguna.</p>
+
+      <div class="card">
+        <h3>Tabel Durasi &amp; Kurva Interaksi</h3>
+        <table class="clean">
+          <thead><tr><th>Interaksi</th><th>Durasi / Kurva</th><th>Implementasi Nyata</th></tr></thead>
+          <tbody>
+            <tr><td>Auto-Scroll Chat</td><td><code>250 ms • easeOut</code></td><td>Menggulir daftar pesan ke bawah otomatis di <code>ChatScreen</code>.</td></tr>
+            <tr><td>Simulasi Balasan Guide</td><td><code>1200 ms delay</code></td><td>Memberi jeda alami sebelum balasan otomatis pemandu muncul.</td></tr>
+            <tr><td>Timer Pembayaran</td><td><code>1000 ms periodic</code></td><td>Penghitung waktu mundur batas bayar 15 menit di <code>PaymentPage</code>.</td></tr>
+            <tr><td>QR Pass Modal</td><td>Material Dialog Fade</td><td>Menampilkan QR validasi layar penuh di <code>MyTicketsScreen</code>.</td></tr>
+            <tr><td>Peta Interaktif</td><td>Pinch Zoom &amp; Drag</td><td>Navigasi mulus pada peta OpenStreetMap di <code>TitikKumpulScreen</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="p-foot"><span>Jelajah Nusa · Design Guideline v1.0</span><span>Halaman 9</span></div>
+  </section>
+
+  <!-- PAGE 10: 07 VOICE, TONE & MICROCOPY -->
+  <section class="page">
+    <div>
+      <div class="p-head">
+        <span class="p-sec">07 • Voice, Content &amp; Mikrocopy</span>
+        <span class="p-brand">Jelajah Nusa Guideline</span>
+      </div>
+      <h1 class="p-title">Gaya Bahasa &amp; Penulisan UI</h1>
+      <p class="p-sub">Bahasa Indonesia yang jelas, sopan, bersahabat, dan tegas saat menyangkut keselamatan wisata alam.</p>
+
+      <div class="card">
+        <h3>Perbandingan Kosakata</h3>
+        <table class="clean">
+          <thead><tr><th>Gunakan (✓)</th><th>Hindari (✕)</th><th>Konteks</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pemandu Lokal Terverifikasi</strong></td><td>Tukang antar / Calo</td><td>Menekankan legalitas HPI/APGI</td></tr>
+            <tr><td><strong>Panduan Titik Kumpul</strong></td><td>Lokasi ketemuan</td><td>Instruksi resmi pos keberangkatan</td></tr>
+            <tr><td><strong>Jelajahi Sebagai Tamu</strong></td><td>Lewati / Skip</td><td>Memberi kebebasan eksplorasi awal</td></tr>
+            <tr><td><strong>TIKET AKTIF &amp; VALID</strong></td><td>Sudah bayar</td><td>Kepastian verifikasi gerbang TNBTS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Contoh Mikrocopy pada Aplikasi</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:2.5mm; margin-top:2mm;">
+          <span class="pill-badge" style="background:#E6F7F2; color:#006B5F;">Tahap 1/2</span>
+          <span class="pill-badge" style="background:#E6F7F2; color:#006B5F;">Mitra Resmi Balai Besar TNBTS</span>
+          <span class="pill-badge" style="background:#FFDCC4; color:#6F3800;">🕒 Selesaikan pembayaran dalam 14:59</span>
+          <span class="pill-badge" style="background:#B4EFD6; color:#15503E;">TERVERIFIKASI SISTEM ELEKTRONIK TNBTS</span>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot"><span>Jelajah Nusa · Design Guideline v1.0</span><span>Halaman 10</span></div>
+  </section>
+
+  <!-- PAGE 11: 08 SCREEN APPLICATION -->
+  <section class="page">
+    <div>
+      <div class="p-head">
+        <span class="p-sec">08 • Penerapan pada Layar</span>
+        <span class="p-brand">Jelajah Nusa Guideline</span>
+      </div>
+      <h1 class="p-title">Konsistensi di 13 Layar Aktif</h1>
+      <p class="p-sub">Seluruh modul (<code>auth</code>, <code>home</code>, <code>booking</code>, <code>guide</code>, <code>safety</code>) menerapkan token desain yang sama.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Eksplorasi &amp; Autentikasi</h3>
+          <p><code>OnboardingPreferenceScreen</code>, <code>OnboardingRoleScreen</code>, <code>LoginScreen</code>, dan <code>HomeScreen</code> memakai palet Teal &amp; kartu beradius 16px dengan gambar destinasi asli.</p>
+        </div>
+        <div class="card">
+          <h3>2. Pemesanan &amp; Pembayaran</h3>
+          <p><code>TourDescriptionPage</code>, <code>BookingPage</code>, dan <code>PaymentPage</code> menggunakan indikator tahap (1/2 &amp; 2/2) serta highlight Amber untuk timer transaksi.</p>
+        </div>
+        <div class="card">
+          <h3>3. Tiket Digital &amp; PDF</h3>
+          <p><code>MyTicketsScreen</code> dan <code>TiketScreen</code> menampilkan kode booking monospace serta dokumen PDF A5 berbarcode Code-128.</p>
+        </div>
+        <div class="card">
+          <h3>4. Komunikasi &amp; Keselamatan</h3>
+          <p><code>MessagesScreen</code>, <code>ChatScreen</code>, <code>TitikKumpulScreen</code> (OpenStreetMap), dan <code>ProfileScreen</code> (EWS &amp; NusaPoints) menjaga konsistensi ikon dan navigasi.</p>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot"><span>Jelajah Nusa · Design Guideline v1.0</span><span>Halaman 11</span></div>
+  </section>
+
+  <!-- PAGE 12: BACK COVER -->
+  <section class="page page-dark" style="justify-content:space-between;">
+    <div>
+      <span class="cover-badge">Penutup • Design Guideline v1.0</span>
+      <h1 class="cover-h1" style="font-size:32pt; margin-top:10mm;">Terima Kasih</h1>
+      <p class="cover-tag" style="margin-top:4mm;">
+        Panduan ini menjadi acuan resmi pengembangan antarmuka dan identitas visual aplikasi <strong>Jelajah Nusa</strong> agar tetap aman, konsisten, dan mudah digunakan oleh wisatawan maupun pemandu lokal Nusantara.
+      </p>
+    </div>
+
+    <div class="cover-box">
+      <strong>Jelajah Nusa — Eksplorasi Keindahan Nusantara</strong><br>
+      Dikembangkan dengan Flutter &amp; Dart • OpenStreetMap • PDF Code-128<br>
+      <span style="color:#B4EFD6;">© 2026 Tim Pengembang Jelajah Nusa</span>
+    </div>
+  </section>
+
+</body>
+</html>

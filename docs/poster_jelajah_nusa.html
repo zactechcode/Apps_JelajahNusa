@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poster Gelar Karya (A3) — Jelajah Nusa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #006B5F;
+      --primary-dark: #004D44;
+      --primary-deep: #022C22;
+      --primary-light: #E6F4F1;
+      --mint: #10B981;
+      --text-dark: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+      --border: #CBD5E1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A3 portrait;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #1E293B;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      padding: 24px 0 60px;
+    }
+
+    .print-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+    }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .print-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* A3 Portrait Canvas: 297mm x 420mm */
+    .poster {
+      width: 297mm;
+      height: 420mm;
+      background: #FFFFFF;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .print-bar {
+        display: none !important;
+      }
+      .poster {
+        width: 297mm;
+        height: 420mm;
+        box-shadow: none;
+      }
+    }
+
+    /* Header Banner */
+    .poster-header {
+      background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary-dark) 55%, var(--primary) 100%);
+      color: #FFFFFF;
+      padding: 16mm 16mm 14mm;
+      position: relative;
+      overflow: hidden;
+    }
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6mm;
+    }
+    .expo-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #A7F3D0;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .tech-pill-header {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #ECFDF5;
+      background: rgba(16, 185, 129, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .poster-title {
+      font-size: 46pt;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.05;
+      margin-bottom: 4mm;
+    }
+    .poster-tagline {
+      font-size: 14pt;
+      color: #D1FAE5;
+      line-height: 1.45;
+      max-width: 240mm;
+      font-weight: 500;
+    }
+
+    /* Main Body */
+    .poster-body {
+      flex: 1;
+      padding: 12mm 16mm 10mm;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 12mm;
+      background: #F8FAFC;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8mm;
+    }
+
+    .section-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 7mm 8mm;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .section-label {
+      font-size: 10pt;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      margin-bottom: 2mm;
+    }
+    .section-title {
+      font-size: 16pt;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 3.5mm;
+    }
+    .section-text {
+      font-size: 11pt;
+      color: var(--text-body);
+      line-height: 1.55;
+      text-align: justify;
+    }
+
+    /* Feature Grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5mm;
+    }
+    .feat-item {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 4mm 4.5mm;
+    }
+    .feat-item h4 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 1.5mm;
+    }
+    .feat-item p {
+      font-size: 9.5pt;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+
+    /* Tech Stack Badges */
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3mm;
+    }
+    .tech-badge {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      padding: 2.5mm 4.5mm;
+      border-radius: 8px;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .tech-badge span {
+      color: var(--primary);
+    }
+
+    /* Right Column: Phone Mockup & Screenshots */
+    .mockup-card {
+      background: linear-gradient(180deg, #004D44 0%, #022C22 100%);
+      border-radius: 20px;
+      padding: 8mm;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .mockup-title {
+      font-size: 13.5pt;
+      font-weight: 700;
+      color: #A7F3D0;
+      margin-bottom: 4mm;
+    }
+    .phone-bezel {
+      width: 78mm;
+      height: 156mm;
+      background: #0F172A;
+      border-radius: 28px;
+      padding: 3.5mm;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .phone-screen {
+      flex: 1;
+      background: #FFFFFF;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      position: relative;
+    }
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .phone-overlay-note {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      background: rgba(2, 44, 34, 0.85);
+      color: #ECFDF5;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 8.5pt;
+      line-height: 1.35;
+    }
+
+    .mini-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+      width: 100%;
+      margin-top: 5mm;
+    }
+    .mini-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: left;
+    }
+    .mini-card img {
+      width: 100%;
+      height: 24mm;
+      object-fit: cover;
+      display: block;
+    }
+    .mini-card div {
+      padding: 2.5mm 3mm;
+      font-size: 8.5pt;
+      color: #ECFDF5;
+      font-weight: 600;
+    }
+
+    /* Footer: Identitas Kelompok */
+    .poster-footer {
+      background: #FFFFFF;
+      border-top: 3px solid var(--primary);
+      padding: 8mm 16mm 10mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10mm;
+    }
+    .group-list {
+      display: flex;
+      gap: 8mm;
+      flex-wrap: wrap;
+    }
+    .member-chip {
+      background: var(--primary-light);
+      border: 1px solid #99F6E4;
+      border-radius: 10px;
+      padding: 3mm 5mm;
+    }
+    .member-chip strong {
+      display: block;
+      font-size: 10.5pt;
+      color: var(--primary-dark);
+    }
+    .member-chip span {
+      font-size: 9.5pt;
+      color: var(--text-body);
+      font-weight: 600;
+    }
+    .campus-info {
+      text-align: right;
+      font-size: 10pt;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Cetak / Simpan PDF (A3)</button>
+  </div>
+
+  <main class="poster">
+    <!-- HEADER -->
+    <header class="poster-header">
+      <div class="header-top-row">
+        <span class="expo-badge">Gelar Karya Proyek Aplikasi Mobile</span>
+        <span class="tech-pill-header">Flutter • OpenStreetMap • E-Tiket PDF</span>
+      </div>
+      <h1 class="poster-title">JELAJAH NUSA</h1>
+      <p class="poster-tagline">
+        Eksplorasi Keindahan Nusantara — Platform wisata alam terintegrasi dengan pemandu lokal terverifikasi,
+        tiket masuk resmi, proteksi perjalanan, dan panduan titik kumpul interaktif.
+      </p>
+    </header>
+
+    <!-- BODY -->
+    <section class="poster-body">
+      <!-- LEFT COLUMN -->
+      <div class="col-left">
+        <div class="section-card">
+          <div class="section-label">Latar Belakang &amp; Solusi</div>
+          <h2 class="section-title">Mengatasi Fragmentasi Wisata Alam</h2>
+          <p class="section-text">
+            Wisatawan alam di Indonesia sering terkendala oleh pemesanan tiket kawasan (Simaksi/TNBTS) yang terpisah,
+            sulitnya memverifikasi pemandu lokal berlisensi (HPI/APGI) vs calo, serta kebingungan menentukan titik
+            kumpul di medan gelap pada dini hari. <strong>Jelajah Nusa</strong> menyatukan seluruh alur perjalanan ke
+            dalam satu aplikasi mobile yang aman, legal, dan terarah.
+          </p>
+        </div>
+
+        <div class="section-card">
+          <div class="section-label">Fitur Utama Aplikasi</div>
+          <h2 class="section-title">6 Pilar Ekosistem Jelajah Nusa</h2>
+          <div class="feat-grid">
+            <div class="feat-item">
+              <h4>1. Onboarding &amp; Keamanan</h4>
+              <p>Personalisasi destinasi, peran (Wisatawan/Mitra), serta izin GPS &amp; peringatan cuaca.</p>
+            </div>
+            <div class="feat-item">
+              <h4>2. Guide Terverifikasi</h4>
+              <p>Pemandu lokal berlisensi resmi HPI, APGI, dan Mitra Balai Besar TNBTS.</p>
+            </div>
+            <div class="feat-item">
+              <h4>3. Booking &amp; JelajahSafe</h4>
+              <p>Pemesanan tervalidasi NIK dilengkapi opsi asuransi keselamatan perjalanan.</p>
+            </div>
+            <div class="feat-item">
+              <h4>4. QR Pass &amp; E-Tiket PDF</h4>
+              <p>Validasi QR layar penuh &amp; ekspor PDF A5 berbarcode Code-128 untuk akses luring.</p>
+            </div>
+            <div class="feat-item">
+              <h4>5. Pusat Pesan &amp; Chat</h4>
+              <p>Komunikasi terfilter (Guide/Porter, Grup Open Trip, CS &amp; Ranger) secara langsung.</p>
+            </div>
+            <div class="feat-item">
+              <h4>6. Peta Titik Kumpul</h4>
+              <p>Peta interaktif OpenStreetMap menuju pos retribusi + profil &amp; fitur EWS.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-label">Arsitektur &amp; Teknologi</div>
+          <h2 class="section-title">Dibangun dengan Stack Modern</h2>
+          <div class="tech-row">
+            <div class="tech-badge"><span>Flutter</span> Dart ^3.13.4</div>
+            <div class="tech-badge"><span>flutter_map</span> OpenStreetMap</div>
+            <div class="tech-badge"><span>pdf &amp; printing</span> Code-128</div>
+            <div class="tech-badge"><span>SharedPreferences</span> State Lokal</div>
+            <div class="tech-badge"><span>Feature-First</span> 13 Layar Aktif</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col-right">
+        <div class="mockup-card">
+          <div>
+            <div class="mockup-title">Tangkapan Layar Utama Aplikasi</div>
+            <div class="phone-bezel">
+              <div class="phone-screen">
+                <!-- Ganti src ke screenshots/04_home.png jika screenshot layar HomeScreen sudah tersedia -->
+                <img src="../assets/images/featured_bromo.png" alt="Tampilan Utama Jelajah Nusa" />
+                <div class="phone-overlay-note">
+                  <strong>Beranda Jelajah Nusa</strong><br>
+                  Tempelkan screenshot nyata <code>HomeScreen</code> di sini (ganti <code>src</code> ke <code>screenshots/04_home.png</code>).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-gallery">
+            <div class="mini-card">
+              <img src="../assets/images/dest_rinjani.png" alt="Gunung Rinjani" />
+              <div>Katalog Gunung &amp; Simaksi</div>
+            </div>
+            <div class="mini-card">
+              <img src="../assets/images/guide_cak_subur.png" alt="Guide Terverifikasi" />
+              <div>Pemandu Resmi HPI / APGI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER: IDENTITAS KELOMPOK -->
+    <footer class="poster-footer">
+      <div class="group-list">
+        <div class="member-chip">
+          <strong>[Nama Lengkap Anggota 1]</strong>
+          <span>NIM: [NIM Anggota 1]</span>
+        </div>
+        <div class="member-chip">
+          <strong>[Nama Lengkap Anggota 2]</strong>
+          <span>NIM: [NIM Anggota 2]</span>
+        </div>
+        <div class="member-chip">
+          <strong>[Nama Lengkap Anggota 3]</strong>
+          <span>NIM: [NIM Anggota 3]</span>
+        </div>
+      </div>
+      <div class="campus-info">
+        [Nama Mata Kuliah] • Dosen: [Nama Dosen]<br>
+        [Program Studi / Fakultas / Universitas] • 2026
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>
